@@ -6,7 +6,6 @@ The following documentation is a comprehensive list of steps to deploy incubator
 5. Instructions for setting up Terragrunt # LEGACY
 
 ## Installation Instructions
-Deploying with the Incubator requires:
 
 ### 1. Installing AWS CLI version 2
 Find your corresponding platform here
