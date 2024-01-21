@@ -1,9 +1,9 @@
 The following documentation is a comprehensive list of steps to deploy incubator. The documentation includes:
 1. Software Installation Instructions 
 2. Instructions to set up Incubator environment
-3. Project HCL template
-4. Using Terragrunt to deploy to Incubator
-5. Starting your own incubator
+3. Using Terraform to deploy to Incubator
+4. Starting your own incubator
+5. Instructions for setting up Terragrunt # LEGACY
 
 ## Installation Instructions
 Deploying with the Incubator requires:
@@ -20,25 +20,24 @@ which aws
 ```
 
 
-### 2. Setting up the AWS CLI with Hack for LA credentials 
-Access keys should be given to you by administrators in order to use with `aws configure`. This command will setup a default  profile, but best practices would to configure a named profile. 
+### 2. Setting up the AWS CLI with Hack for LA credentials
+1. Sign in to the [AWS console](https://us-east-2.signin.aws.amazon.com) and create an Acess Key for your user following [these instructions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey). Copy these keys for the next step. If you do not have an AWS account yet or are not sure, reach out in the # ops channel for help.
+2. Run the following command which will prompt you to fill in the Access Key and Secret Access Key that was copied from the previous step.
+```
+aws configure --profile hfla-incubator
+```
 
-Named profiles will setup different profiles for AWS to distinguish credentials. One's AWS account may already have other aws credentials from previous AWS projects and works, so a default profile won't suffice. With `--profile`, make sure to switch to the right named profile by adding `--profile <profile name>` at the end of aws commands. 
-
-```sh
-aws configure --profile hfla-example
-
+```
 //response
 AWS Access Key ID [None]: <insert access key id>
 AWS Secret Access Key [None]: <insert secret accesskey>
 Default Region Name [None]: us-west-2
 Default output format [None]: <press Enter for a default output>
 ```
+3. Verify with `aws sts --profile hfla-incubator get-caller-identity`
 
-Afterwards, verify with `aws sts --profile hfla-example get-caller-identity`
-
-```sh
-aws sts --profile hfla-example get-caller-identity
+You should see a response that looks like this:
+```
 {
     "UserId": "ABCDEFGH12345",
     "Account": "1234567891011",
@@ -46,7 +45,6 @@ aws sts --profile hfla-example get-caller-identity
 }
 ```
 
-https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html
 ### 3. Installing Terraform
 The latest Terraform won't apply for incubator applications, instead Terraform version `0.15.1` needs to be installed. This assumes a package manager like [Homebrew](https://brew.sh/) is installed. 
 
@@ -64,12 +62,39 @@ sudo apt-get install terraform=0.15.1
 
 Confirm installation with `terraform --version`. 
 
-```sh
+```
 terraform --version
 Terraform v0.15.1
 on linux_amd64
 ```
 
+## Setting up Incubator environment
+
+### 1.) Clone the repo
+Clone the incubator repo from here https://github.com/hackforla/incubator using preferred method. 
+```
+git clone https://github.com/hackforla/incubator
+```
+### 2.) Set AWS_PROFILE variable
+
+```
+export AWS_PROFILE=hfla-incubator
+```
+
+### 3.) Verify everything is ready for you to be able to develop your desired project with Terraform by running the following 3 commands:
+```
+cd terraform-incubator/{project}/{environment}
+terraform init
+terraform plan
+```
+You should get a response from the terraform plan that looks like this:
+<img width="807" alt="Screenshot 2024-01-21 at 3 15 52 PM" src="https://github.com/hackforla/incubator/assets/56799434/4f701a5b-ef1b-4744-ac94-e7b595bf23e6">
+
+If you do, you're ready to develop. If you get an Error, post it in the # ops slack channel and ask for help. The error may be simply that your AWS Profile doesn't have the right permissions for the project you're working on which we're working on fixing across the board.
+
+
+## LEGACY Instructions for working with Terragrunt -- most people can skip this.
+We're still in the process of [migrating projects from Terragrunt to Terraform](https://github.com/hackforla/incubator/issues/20). If you need to work with the old configuration for whatever reason, there are extra configuration steps that you'll need to follow to get set up. 
 ### 4. Installing Terragrunt 
 
 #### Homebrew (OSX/Linux)
@@ -85,34 +110,6 @@ Confirm installation with `terragrunt --version`
 terragrunt --version
 terragrunt version v0.32.1
 ```
-
-## Setting up Incubator environment
-For the incubator environment, one should have their aws credentials, terraform, and terragrunt setup. 
-
-### 1.) Clone the repo
-Clone the incubator repo from here https://github.com/hackforla/incubator using preferred method. 
-```sh
-git clone https://github.com/hackforla/incubator
-```
-
-### 2.) Obtain the `rds.hcl` file from administrators
-This is a file with sensitive database information. Do **NOT** commit this file to git for the public to view. 
-
-```
-echo 'incubator/rds.hcl' >> .gitignore
-```
-
-One will obtain a `rds.hcl` file from administrators, and it will be placed in the `/incubator` directory. 
-
-### 3.) Set AWS_PROFILE variable
-
-```sh
-export AWS_PROFILE=<named-profile-used-for-hfla>
-```
-
-After this one should be able to deploy to the incubator with Terragrunt. 
-
-
 ## Project HCL 
 Every project will own their own `project.hcl` file, in their devops 1password vault.
 
