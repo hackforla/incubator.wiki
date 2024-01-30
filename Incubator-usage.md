@@ -11,11 +11,11 @@ The following documentation is a comprehensive list of steps to deploy incubator
 Find your corresponding platform here
 https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html and make sure to install CLI Version 2. 
 
-Confirm aws installation with `which aws`. 
+Confirm aws installation with `aws --version`. 
 
 ```sh
-which aws
-/usr/local/bin
+aws --version
+<< aws-cli/2.13.27
 ```
 
 
