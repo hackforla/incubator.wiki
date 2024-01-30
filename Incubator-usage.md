@@ -20,7 +20,7 @@ aws --version
 
 
 ### 2. Setting up the AWS CLI with Hack for LA credentials
-1. Sign in to the [AWS console](https://us-east-2.signin.aws.amazon.com) and create an Acess Key for your user following [these instructions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey). Copy these keys for the next step. If you do not have an AWS account yet or are not sure, reach out in the # ops channel for help.
+1. Sign in to the [AWS console](https://us-east-2.signin.aws.amazon.com) and create an Acess Key for your user following [these instructions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey). Copy these keys for the next step. If you do not have an AWS account yet or receive an error when trying to create the key, reach out in the # ops slack channel for help. In these cases someone needs to make an account and give you the correct permissions before you can continue.
 2. Run the following command which will prompt you to fill in the Access Key and Secret Access Key that was copied from the previous step.
 ```
 aws configure --profile hfla-incubator
@@ -63,8 +63,8 @@ Confirm installation with `terraform --version`.
 
 ```
 terraform --version
-Terraform v0.15.1
-on linux_amd64
+<< Terraform v0.15.1
+<< on linux_amd64
 ```
 
 ## Setting up Incubator environment
