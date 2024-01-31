@@ -1,23 +1,20 @@
 # Adding Team members to the project
 **(these are instructions for the PMs.  Please don't click on these links and request access)**
 
-### Required issue
-[The below in brackets will get linked to the issue you create using the instructions found on [Product Management CoP guidance on Onboarding and Offboarding](https://github.com/hackforla/product-management/wiki/Onboard-Offboard)]
-* [Onboard & Offboard: Product]
+### Use these issues
+- [Onboard & Offboard: Product](https://github.com/hackforla/incubator/issues/47)
+- [Onboard & Offboard: Team members](https://github.com/hackforla/incubator/issues/27)
 
-### Optional issues
-[The below in brackets will get linked to the issues you create]
-* [Onboard & Offboard: General Team members]
-* [Onboard and Offboard: UI/UX Lead]
 
 ### Resources for Onboarding 
-[Add the links below each item]
+
 * Name of project's Slack channel(s)
-  * 
+  * #incubator
 * Times/days of all your team's meetings
-  * 
+  * Project Leads meeting Tuesdays: 6pm PT
+  * PM Meeting Sundays:  6pm PT
 * Team roster link
-  * 
+  * [Team Roster](https://docs.google.com/spreadsheets/d/1kMuw8UWj3C4IebTwAmW3GluK2E1WcmUhsvyug0-kU_Y/edit?usp=drive_link)
 * Name of project's 1password vault(s)
   * 
 * Project's HfLA email address(s)
