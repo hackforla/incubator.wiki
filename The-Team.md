@@ -1,4 +1,5 @@
-### Current Team:
+## Current Team:
+
 **Bonnie Wolfe**
 
 **Charles Maduka**
@@ -31,4 +32,4 @@
 
 **Shikha Yadav**
 
-### Former Team:
+## Former Team:
