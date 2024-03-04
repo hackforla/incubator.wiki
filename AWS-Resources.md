@@ -1,6 +1,6 @@
 
 > [!NOTE]  
-> This page is under development.
+> This page is going to be replaced by Terraform Docs-created Resource Documentation
 
 
 
