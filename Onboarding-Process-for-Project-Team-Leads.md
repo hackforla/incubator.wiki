@@ -9,10 +9,9 @@
 ### Resources for Onboarding 
 
 * Name of project's Slack channel(s)
-  * #incubator
+  * ~#incubator~ - see #ops
 * Times/days of all your team's meetings
-  * Project Leads meeting Tuesdays: 6pm PT
-  * PM Meeting Sundays: 6pm PT
+  * We meet at the DevOps Community of Practice meeting, every Wednesday at 6:00pm PST
 * Team roster link
   * [Team Roster](https://docs.google.com/spreadsheets/d/1kMuw8UWj3C4IebTwAmW3GluK2E1WcmUhsvyug0-kU_Y/edit?usp=drive_link)
 * Name of project's 1password vault(s)
