@@ -1,3 +1,6 @@
+![Incubator Logo](https://github.com/user-attachments/assets/5ec342a5-9e46-48b3-9273-3c9b3fcdd714)
+
+
 Welcome to the incubator wiki!
 
 The incubator is our AWS hosting for projects at Hack for LA, before they graduate to a separate AWS EC instance
