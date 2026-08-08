@@ -23,4 +23,4 @@ PostgreSQL doesn't typically release breaking changes, but projects should revie
 
 [PostgreSQL 14 release notes](https://www.postgresql.org/docs/release/14.0/)
 
-[PostgreSQL 15 release notes](https://www.postgresql.org/docs/release/14.0/)
+[PostgreSQL 15 release notes](https://www.postgresql.org/docs/release/15.0/)
