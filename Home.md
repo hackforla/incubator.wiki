@@ -11,3 +11,4 @@ The DevOps Community of Practice manages this resource.  They can be found via t
 ## Pages
 
 - [AWS Resources](AWS-Resources) — where to find the generated Terraform documentation for the AWS resources the incubator runs
+- [Deploying with GitHub Actions](Deploying-with-GitHub-Actions) — a workflow template that builds your image, pushes it to ECR and redeploys your service
